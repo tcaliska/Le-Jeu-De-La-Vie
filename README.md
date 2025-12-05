@@ -14,6 +14,7 @@ Il s’inscrit dans le cadre d’un projet de Programmation Orientée Objet (POO
 L’application permet de simuler l’évolution d’une grille de cellules, soit en mode console, soit en mode graphique.
 
 ---
+
 ## Fonctionnalités
 
 ### Modèle de grille
@@ -332,6 +333,8 @@ qui exécute typiquement :
 ./main sfml gun.txt
 ```
 
+---
+
 ## Format des fichiers d’entrée
 
 Les fichiers de configuration de grille sont des fichiers texte structurés comme suit :
@@ -363,6 +366,8 @@ Par convention :
 
 Ces fichiers suivent le format ci-dessus et peuvent être passés directement au programme en argument.
 
+---
+
 ## Tests unitaires
 
 Les tests unitaires sont définis dans le module `Tests` et exécutés automatiquement au démarrage du programme :
@@ -372,41 +377,10 @@ Les tests unitaires sont définis dans le module `Tests` et exécutés automatiq
 * En cas d’échec d’un test, le score reflète le nombre de règles correctement vérifiées.
 * Les tests constituent une première base et peuvent être complétés par d’autres scénarios (motifs plus complexes, obstacles, etc.).
 
-## Limitations et pistes d’amélioration
-
-Quelques pistes d’extension possibles :
-
-### Export des états
-
-* écrire automatiquement les états successifs de la grille dans des fichiers (par exemple un dossier `<nom_fichier_entree>_out`), pour analyse a posteriori ;
-
-### Contrôles interactifs
-
-* permettre la pause/reprise de la simulation depuis la fenêtre SFML ;
-* ajouter des raccourcis clavier pour modifier la vitesse (`deltaMs`) à la volée ;
-
-### Édition de la grille
-
-* ajout de cellules vivantes/obstacles au clic en mode graphique ;
-
-### Motifs pré-programmés
-
-* placement direct de constructions (gliders, oscillateurs…) pendant l’exécution, via le clavier ;
-
-### Parallélisation
-
-* paralléliser le calcul de la nouvelle génération (par exemple par lignes ou blocs) ;
-
-### Amélioration de la robustesse
-
-* gestion plus avancée des erreurs de fichier (fichier mal formé, dimensions incohérentes, etc.) ;
-* validation stricte des paramètres de la ligne de commande.
-
-Ces extensions permettraient de se rapprocher encore davantage des spécifications complètes du sujet et d’illustrer d’autres aspects de l’ingénierie logicielle (performances, ergonomie, robustesse).
+---
 
 ## Auteurs
 
-* Prénom NOM — Étudiant 1
-* Prénom NOM — Étudiant 2
-
-(À compléter en fonction du binôme réel.)
+* Turker CALISKAN
+* Benjamin MULLER
+* Priam ARMAGNAC
