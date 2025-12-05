@@ -248,4 +248,183 @@ sudo apt-get install libsfml-dev
 
 ---
 
-## Tests unitaires
+## Récupération du projet
+
+Cloner ou copier le dépôt contenant :
+
+les fichiers sources *.cpp et *.hpp ;
+
+le fichier Makefile.txt ;
+
+les fichiers d’exemple (par ex. glider.txt, gun.txt, etc.).
+
+Assurez-vous que tous ces fichiers se trouvent à la racine du projet.
+
+Compilation et exécution
+
+Le projet est fourni avec un Makefile (Makefile.txt).
+
+Compilation
+
+Depuis la racine du projet :
+
+make
+
+
+Cela génère un exécutable nommé :
+
+./main
+
+
+Pour une version de debug (optimisations désactivées) :
+
+make main-debug
+
+
+Pour nettoyer les exécutables :
+
+make clean
+
+Lancement de la simulation
+
+La signature générale du programme est :
+
+./main <renderer: cli|sfml> [fichier_grille] [maxIterations] [deltaMs]
+
+Paramètres
+
+<renderer> (obligatoire) :
+
+cli : mode console ;
+
+sfml : mode graphique SFML.
+
+[fichier_grille] (optionnel) :
+
+chemin vers un fichier texte décrivant l’état initial de la grille ;
+
+si omis, la grille est initialisée aléatoirement.
+
+[maxIterations] (optionnel) :
+
+nombre maximal d’itérations ;
+
+valeur négative ou absence de paramètre → nombre illimité (jusqu’à état stable).
+
+[deltaMs] (optionnel) :
+
+délai en millisecondes entre deux itérations ;
+
+valeur par défaut : 100 ms.
+
+Exemples
+
+Lancer en mode console avec une grille aléatoire :
+
+./main cli
+
+
+Lancer en mode console avec un motif préconfiguré (ex. planeur) pendant 200 itérations, 100 ms entre chaque :
+
+./main cli glider.txt 200 100
+
+
+Lancer en mode graphique avec un glider gun :
+
+./main sfml gun.txt
+
+
+Le Makefile propose également une cible de lancement rapide (exemple) :
+
+make run
+
+
+qui exécute typiquement :
+
+./main sfml gun.txt
+
+Format des fichiers d’entrée
+
+Les fichiers de configuration de grille sont des fichiers texte structurés comme suit :
+
+Première ligne : deux entiers W H (largeur, hauteur) ;
+
+Ensuite : H lignes contenant chacune W entiers séparés par des espaces.
+
+Par convention :
+
+0 : cellule morte ;
+
+1 : cellule vivante ;
+
+2 : cellule obstacle.
+
+Exemple simple
+5 10
+0 0 1 0 0 0 0 0 0 0
+0 0 0 1 0 0 0 0 0 0
+0 1 1 1 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0
+
+Exemples fournis
+
+glider.txt : configuration de planeur (glider) ;
+
+gun.txt : configuration de type glider gun.
+
+Ces fichiers suivent le format ci-dessus et peuvent être passés directement au programme en argument.
+
+Tests unitaires
+
+Les tests unitaires sont définis dans le module dédié aux tests et exécutés automatiquement au démarrage du programme :
+
+Ils vérifient le bon fonctionnement des règles de transition du Jeu de la vie sur des cas simples.
+
+Un score de type Tests : X / 4 est affiché dans la console.
+
+En cas d’échec d’un test, le score reflète le nombre de règles correctement vérifiées.
+
+Les tests constituent une première base et peuvent être complétés par d’autres scénarios (motifs plus complexes, obstacles, etc.).
+
+Limitations et pistes d’amélioration
+
+Quelques pistes d’extension possibles :
+
+Export des états
+
+Écrire automatiquement les états successifs de la grille dans des fichiers (par exemple dans un dossier <nom_fichier_entree>_out) pour analyse a posteriori.
+
+Contrôles interactifs
+
+Permettre la pause/reprise de la simulation depuis la fenêtre SFML ;
+
+Ajouter des raccourcis clavier pour modifier la vitesse (deltaMs) à la volée.
+
+Édition de la grille
+
+Ajout de cellules vivantes / obstacles au clic en mode graphique.
+
+Motifs pré-programmés
+
+Placement direct de constructions (gliders, oscillateurs…) pendant l’exécution via le clavier.
+
+Parallélisation
+
+Paralléliser le calcul de la nouvelle génération (par exemple par lignes ou par blocs).
+
+Amélioration de la robustesse
+
+Gestion plus avancée des erreurs de fichier (fichier mal formé, dimensions incohérentes, etc.) ;
+
+Validation stricte des paramètres de la ligne de commande.
+
+Ces extensions permettraient de se rapprocher encore davantage des spécifications complètes du sujet et d’illustrer d’autres aspects de l’ingénierie logicielle (performances, ergonomie, robustesse).
+
+Auteurs
+
+Prénom NOM — Étudiant 1
+
+Prénom NOM — Étudiant 2
+
+(À compléter en fonction du binôme réel.)
