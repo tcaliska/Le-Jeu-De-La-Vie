@@ -1,246 +1,246 @@
-# Projet POO : Jeu de la vie de Conway
+# OOP Project: Conway's Game of Life
 
-## Description générale
+## General Description
 
-Ce projet est une implémentation en C++ du Jeu de la vie de Conway sous la forme d’un automate cellulaire.  
-Il s’inscrit dans le cadre d’un projet de Programmation Orientée Objet (POO) et a pour objectifs :
+This project is a C++ implementation of Conway's Game of Life in the form of a cellular automaton.
+It is part of an Object-Oriented Programming (OOP) project and aims to:
 
-- de modéliser un système simple (une population de cellules) en objets cohérents ;
-- de mettre en œuvre les grands principes de la POO (encapsulation, interfaces, polymorphisme…) ;
-- de respecter autant que possible les principes SOLID ;
-- de bien séparer la logique métier (règles du jeu) de la partie interface (console et graphique) ;
-- d’utiliser la bibliothèque SFML pour l’interface graphique.
+- model a simple system (a population of cells) using coherent objects;
+- implement the main principles of OOP (encapsulation, interfaces, polymorphism, etc.);
+- adhere as much as possible to the SOLID principles;
+- clearly separate the business logic (game rules) from the interface part (console and graphical);
+- use the SFML library for the graphical interface.
 
-L’application permet de simuler l’évolution d’une grille de cellules, soit en mode console, soit en mode graphique.
-
----
-
-## Fonctionnalités
-
-### Modèle de grille
-
-- Grille rectangulaire 2D de dimensions `largeur × hauteur`.
-- Chaque cellule est dans l’un des états suivants :
-  - morte (`0`) ;
-  - vivante (`1`) ;
-  - obstacle (`2`) : cellule spéciale dont l’état ne change jamais.
-- Voisinage **torique** :
-  - les bords gauche/droite et haut/bas sont adjacents ;
-  - une cellule du bord « voit » ses voisines en rebouclant de l’autre côté de la grille.
-
-### Règles du Jeu de la vie
-
-À chaque itération, l’état de la grille est mis à jour selon les règles classiques :
-
-- Une cellule morte possédant **exactement trois** voisines vivantes devient vivante.
-- Une cellule vivante possédant **deux ou trois** voisines vivantes reste vivante.
-- Dans tous les autres cas, la cellule meurt ou reste morte.
-- Une cellule marquée **obstacle** ne change jamais d’état.
-
-#### 1. Mode console (CLI)
-
-- La grille est affichée dans le terminal à chaque itération.
-
-Représentation textuelle :
-
-- `#` : cellule vivante ;
-- `.` : cellule morte ;
-- `X` : cellule obstacle.
-
-Les itérations s’enchaînent avec un **délai configurable** entre deux générations.
-
-#### 2. Mode graphique (SFML)
-
-- Une fenêtre SFML affiche la grille de cellules.
-- Chaque cellule est dessinée sous forme de carré :
-  - couleur différente pour vivant, mort et obstacle ;
-  - dessin d’une grille (lignes) pour mieux visualiser les cases.
-- La simulation s’exécute automatiquement, avec un **délai configurable** entre deux itérations.
-- Fermeture de la fenêtre possible via la croix de la fenêtre.
-
-### Population initiale
-
-Deux stratégies de remplissage de la grille sont disponibles :
-
-- **FilePopulator** :
-  - initialise la grille à partir d’un fichier texte ;
-  - le fichier décrit la taille et l’état initial de chaque cellule.
-- **RandomPopulator** :
-  - initialise la grille de manière aléatoire (cellules vivantes/mortes tirées au hasard).
-
-Si aucun fichier n’est fourni, la population initiale est générée **aléatoirement**.
-
-### Gestion de l’évolution
-
-À chaque itération :
-
-- la grille calcule le nouvel état de toutes les cellules ;
-- la vue (CLI ou SFML) est mise à jour ;
-- un délai (`deltaMs`) est appliqué.
-
-Un **nombre maximal d’itérations** peut être fourni en paramètre.
-
-La simulation s’arrête lorsque :
-
-- le nombre maximal d’itérations est atteint, **ou**
-- la grille n’évolue plus (état stable).
-
-### Fichiers d’exemples
-
-Des fichiers de motifs préconfigurés sont fournis, par exemple :
-
-- `glider.txt` : motif planeur (glider) ;
-- `gun.txt` : motif de type glider gun.
-
-Ils sont compatibles avec le format de fichier décrit ci-dessous.
+The application allows simulating the evolution of a cell grid, either in console mode or in graphical mode.
 
 ---
 
-## Architecture logicielle (POO & SOLID)
+## Features
 
-Le projet est structuré en plusieurs classes et interfaces, avec une séparation claire des responsabilités.
+### Grid Model
 
-### Modèle de données
+- Rectangular 2D grid with dimensions `width × height`.
+- Each cell is in one of the following states:
+  - dead (`0`);
+  - alive (`1`);
+  - obstacle (`2`): a special cell whose state never changes.
+- **Toroidal** neighborhood:
+  - the left/right and top/bottom edges are adjacent;
+  - a cell on the edge "sees" its neighbors by wrapping around to the other side of the grid.
+
+### Game of Life Rules
+
+At each iteration, the state of the grid is updated according to the classic rules:
+
+- A dead cell with **exactly three** live neighbors becomes alive.
+- A live cell with **two or three** live neighbors remains alive.
+- In all other cases, the cell dies or remains dead.
+- A cell marked **obstacle** never changes state.
+
+#### 1. Console Mode (CLI)
+
+- The grid is displayed in the terminal at each iteration.
+
+Textual representation:
+
+- `#`: live cell;
+- `.`: dead cell;
+- `X`: obstacle cell.
+
+Iterations proceed with a **configurable delay** between generations.
+
+#### 2. Graphical Mode (SFML)
+
+- An SFML window displays the cell grid.
+- Each cell is drawn as a square:
+  - different color for alive, dead, and obstacle;
+  - drawing a grid (lines) to better visualize the squares.
+- The simulation runs automatically, with a **configurable delay** between iterations.
+- The window can be closed using the window's close button.
+
+### Initial Population
+
+Two strategies for filling the grid are available:
+
+- **FilePopulator**:
+  - initializes the grid from a text file;
+  - the file describes the size and initial state of each cell.
+- **RandomPopulator**:
+  - initializes the grid randomly (live/dead cells are chosen at random).
+
+If no file is provided, the initial population is generated **randomly**.
+
+### Evolution Management
+
+At each iteration:
+
+- the grid calculates the new state of all cells;
+- the view (CLI or SFML) is updated;
+- a delay (`deltaMs`) is applied.
+
+A **maximum number of iterations** can be provided as a parameter.
+
+The simulation stops when:
+
+- the maximum number of iterations is reached, **or**
+- the grid no longer evolves (stable state).
+
+### Example Files
+
+Pre-configured pattern files are provided, for example:
+
+- `glider.txt`: glider pattern;
+- `gun.txt`: glider gun pattern.
+
+They are compatible with the file format described below.
+
+---
+
+## Software Architecture (OOP & SOLID)
+
+The project is structured into several classes and interfaces, with a clear separation of responsibilities.
+
+### Data Model
 
 #### `Cell`
 
-Représente une cellule individuelle.
+Represents an individual cell.
 
-**Attributs :**
+**Attributes:**
 
-- `alive` : booléen indiquant si la cellule est vivante ;
-- `obstacle` : booléen indiquant si la cellule est un obstacle.
+- `alive`: boolean indicating if the cell is alive;
+- `obstacle`: boolean indicating if the cell is an obstacle.
 
-**Méthodes principales :**
+**Main Methods:**
 
-- `setState(bool)` : modifie l’état vivant/mort (sans effet si c’est un obstacle) ;
-- `setObstacle(bool)` : marque la cellule comme obstacle ;
-- `isAlive() const` : indique si la cellule est vivante ;
-- `isObstacle() const` : indique si la cellule est un obstacle.
+- `setState(bool)`: modifies the alive/dead state (no effect if it is an obstacle);
+- `setObstacle(bool)`: marks the cell as an obstacle;
+- `isAlive() const`: indicates if the cell is alive;
+- `isObstacle() const`: indicates if the cell is an obstacle.
 
 #### `Grid`
 
-Représente l’ensemble de la grille de cellules.
+Represents the entire cell grid.
 
-- Contient une structure de type `std::vector<std::vector<Cell>>`.
+- Contains a structure of type `std::vector<std::vector<Cell>>`.
 
-**Responsabilités :**
+**Responsibilities:**
 
-- initialisation de la grille (toutes cellules mortes) ;
-- accès et modification de l’état d’une cellule (`setCellState`, `setCellObstacle`) ;
-- interrogation de l’état (`isCellAlive`, `isCellObstacle`) ;
-- calcul du nombre de voisines vivantes avec rebouclage torique ;
-- application des règles du Jeu de la vie sur l’ensemble de la grille :
-  - construction d’un nouvel état ;
-  - indicateur de changement (`bool update()` renvoie `true` si au moins une cellule a changé).
+- grid initialization (all cells dead);
+- access and modification of a cell's state (`setCellState`, `setCellObstacle`);
+- state query (`isCellAlive`, `isCellObstacle`);
+- calculation of the number of live neighbors with toroidal wrap-around;
+- application of the Game of Life rules to the entire grid:
+  - construction of a new state;
+  - change indicator (`bool update()` returns `true` if at least one cell has changed).
 
-### Logique de simulation
+### Simulation Logic
 
 #### `Game`
 
-Coordonne la boucle principale de simulation.
+Coordinates the main simulation loop.
 
-**Dépend :**
+**Dependencies:**
 
-- d’une `Grid` (modèle) ;
-- d’un `IRenderer` (vue).
+- a `Grid` (model);
+- an `IRenderer` (view).
 
-**Responsabilités :**
+**Responsibilities:**
 
-- exécuter la boucle de simulation :
-  - récupération des événements via le renderer ;
-  - mise à jour de la grille ;
-  - rendu de la grille ;
-  - temporisation entre itérations ;
-- arrêter la boucle si :
-  - le renderer n’est plus ouvert (fenêtre fermée) ;
-  - le nombre d’itérations maximum est atteint ;
-  - la grille n’a plus changé entre deux itérations.
+- execute the simulation loop:
+  - event retrieval via the renderer;
+  - grid update;
+  - grid rendering;
+  - timing between iterations;
+- stop the loop if:
+  - the renderer is no longer open (window closed);
+  - the maximum number of iterations is reached;
+  - the grid has not changed between two iterations.
 
-### Interfaces de rendu
+### Rendering Interfaces
 
 #### `IRenderer`
 
-Interface définissant le contrat pour tous les moteurs de rendu.
+Interface defining the contract for all rendering engines.
 
-**Méthodes typiques :**
+**Typical Methods:**
 
-- `bool isOpen() const` ;
-- `void pollEvents()` ;
-- `void render(const Grid&)` ;
+- `bool isOpen() const`;
+- `void pollEvents()`;
+- `void render(const Grid&)`;
 - `void sleep(int ms)`.
 
 #### `CLIRenderer`
 
-Implémentation console de `IRenderer`.
+Console implementation of `IRenderer`.
 
-- Affiche la grille dans le terminal en ASCII (`#`, `.`, `X`).
-- Ne gère pas d’événements complexes (la simulation tourne jusqu’à la condition d’arrêt).
+- Displays the grid in the terminal in ASCII (`#`, `.`, `X`).
+- Does not handle complex events (the simulation runs until the stop condition).
 
 #### `SFMLRenderer`
 
-Implémentation graphique de `IRenderer` en s’appuyant sur SFML.
+Graphical implementation of `IRenderer` using SFML.
 
-- Ouvre une fenêtre, dessine :
-  - les cellules (couleurs différentes pour chaque type) ;
-  - un quadrillage pour visualiser la structure de la grille.
-- Gère l’événement de fermeture de fenêtre.
+- Opens a window, draws:
+  - the cells (different colors for each type);
+  - a grid to visualize the structure of the grid.
+- Handles the window closing event.
 
-### Interfaces de population
+### Population Interfaces
 
 #### `IPopulator`
 
-Interface décrivant une stratégie d’initialisation de grille.
+Interface describing a grid initialization strategy.
 
-**Méthode principale :**
+**Main Method:**
 
 - `int populate(Grid&)`.
 
 #### `FilePopulator`
 
-Implémente `IPopulator`.
+Implements `IPopulator`.
 
-- Lit un fichier texte ;
-- interprète la première ligne comme dimensions ;
-- interprète chaque valeur comme état de cellule (`0`/`1`/`2`).
+- Reads a text file;
+- interprets the first line as dimensions;
+- interprets each value as a cell state (`0`/`1`/`2`).
 
 #### `RandomPopulator`
 
-Implémente `IPopulator`.
+Implements `IPopulator`.
 
-- Remplit la grille avec des cellules vivantes ou mortes tirées aléatoirement.
+- Fills the grid with randomly chosen live or dead cells.
 
 ---
 
-## Tests unitaires
+## Unit Tests
 
 ### `Unit::tests()`
 
-Regroupe plusieurs tests unitaires exécutés automatiquement au lancement du programme.
+Groups several unit tests executed automatically when the program starts.
 
-- Crée une petite grille, applique différentes configurations de voisines et vérifie que :
-  - une cellule meurt par **sous-population** ;
-  - une cellule survit avec **2–3** voisines ;
-  - une cellule naît avec **exactement 3** voisines ;
-  - une cellule meurt par **surpopulation**.
-- Affiche un score de type `Tests : X / 4` dans la console avant de démarrer la simulation.
-- En cas d’échec d’un test, le score reflète le nombre de règles correctement vérifiées.
-- Les tests constituent une première base et peuvent être complétés par d’autres scénarios (motifs plus complexes, obstacles, etc.).
+- Creates a small grid, applies different neighbor configurations, and verifies that:
+  - a cell dies from **underpopulation**;
+  - a cell survives with **2–3** neighbors;
+  - a cell is born with **exactly 3** neighbors;
+  - a cell dies from **overpopulation**.
+- Displays a score of type `Tests : X / 4` in the console before starting the simulation.
+- In case of a test failure, the score reflects the number of rules correctly verified.
+- The tests constitute a first basis and can be supplemented with other scenarios (more complex patterns, obstacles, etc.).
 
-Cette organisation illustre une approche orientée objet, avec une séparation nette entre modèle, logique de contrôle et vue, et l’utilisation d’interfaces (`IRenderer`, `IPopulator`) pour favoriser l’extension et le respect du principe d’ouverture/fermeture (OCP).
+This organization illustrates an object-oriented approach, with a clear separation between model, control logic, and view, and the use of interfaces (`IRenderer`, `IPopulator`) to promote extension and adherence to the Open/Closed Principle (OCP).
 
 ---
 
-## Prérequis et installation
+## Prerequisites and Installation
 
-### Environnement
+### Environment
 
-- Système d’exploitation : **Linux** (par exemple Ubuntu).
-- Compilateur C++ : compatible **C++11** ou supérieur (par exemple `clang++` ou `g++`).
-- Bibliothèques :
-  - **SFML** (modules `graphics`, `window`, `system`, `audio`, `network` si nécessaire).
+- Operating System: **Linux** (e.g., Ubuntu).
+- C++ Compiler: **C++11** compatible or higher (e.g., `clang++` or `g++`).
+- Libraries:
+  - **SFML** (`graphics`, `window`, `system`, `audio`, `network` modules if necessary).
 
-### Installation de SFML (exemple Ubuntu/Debian)
+### SFML Installation (Ubuntu/Debian example)
 
 ```bash
 sudo apt-get update
@@ -249,85 +249,85 @@ sudo apt-get install libsfml-dev
 
 ---
 
-## Récupération du projet
+## Project Retrieval
 
-Cloner ou copier le dépôt contenant les fichiers `*.cpp`, `*.hpp`, le `Makefile.txt`, ainsi que les fichiers d’exemple (`glider.txt`, `gun.txt`, etc.).
+Clone or copy the repository containing the `*.cpp`, `*.hpp` files, the `Makefile.txt`, as well as the example files (`glider.txt`, `gun.txt`, etc.).
 
-### Compilation et exécution
+### Compilation and Execution
 
 #### Compilation
 
-Depuis la racine du projet :
+From the project root:
 
 ```bash
 make
 ```
 
-Cela génère un exécutable nommé :
+This generates an executable named:
 
 ```bash
 ./main
 ```
 
-Pour une version de debug (optimisations désactivées) :
+For a debug version (optimizations disabled):
 
 ```bash
 make main-debug
 ```
 
-Pour nettoyer les exécutables :
+To clean up executables:
 
 ```bash
 make clean
 ```
 
-#### Lancement de la simulation
+#### Running the Simulation
 
-La signature générale du programme est :
+The general program signature is:
 
 ```bash
-./main <renderer: cli|sfml> [fichier_grille] [maxIterations] [deltaMs]
+./main <renderer: cli|sfml> [grid_file] [maxIterations] [deltaMs]
 ```
 
-* `<renderer>` :
-    * `cli` : mode console ;
-    * `sfml` : mode graphique SFML.
-* `[fichier_grille]` (optionnel) :
-    * chemin vers un fichier texte décrivant l’état initial de la grille ;
-    * si omis, la grille est initialisée aléatoirement.
-* `[maxIterations]` (optionnel) :
-    * nombre maximal d’itérations ;
-    * valeur négative ou absence de paramètre → nombre illimité (jusqu’à état stable).
-* `[deltaMs]` (optionnel) :
-    * délai en millisecondes entre deux itérations (par défaut : 100 ms).
+* `<renderer>`:
+    * `cli`: console mode;
+    * `sfml`: SFML graphical mode.
+* `[grid_file]` (optional):
+    * path to a text file describing the initial state of the grid;
+    * if omitted, the grid is initialized randomly.
+* `[maxIterations]` (optional):
+    * maximum number of iterations;
+    * negative value or absence of parameter → unlimited number (until stable state).
+* `[deltaMs]` (optional):
+    * delay in milliseconds between two iterations (default: 100 ms).
 
-#### Exemples
+#### Examples
 
-Lancer en mode console avec une grille aléatoire :
+Run in console mode with a random grid:
 
 ```bash
 ./main cli
 ```
 
-Lancer en mode console avec un motif préconfiguré (ex. planeur) pendant 200 itérations, 100 ms entre chaque :
+Run in console mode with a pre-configured pattern (e.g., glider) for 200 iterations, 100 ms between each:
 
 ```bash
 ./main cli glider.txt 200 100
 ```
 
-Lancer en mode graphique avec un glider gun :
+Run in graphical mode with a glider gun:
 
 ```bash
 ./main sfml gun.txt
 ```
 
-Le Makefile propose également une cible de lancement rapide (exemple) :
+The Makefile also offers a quick run target (example):
 
 ```bash
 make run
 ```
 
-qui exécute typiquement :
+which typically executes:
 
 ```bash
 ./main sfml gun.txt
@@ -335,20 +335,20 @@ qui exécute typiquement :
 
 ---
 
-## Format des fichiers d’entrée
+## Input File Format
 
-Les fichiers de configuration de grille sont des fichiers texte structurés comme suit :
+Grid configuration files are text files structured as follows:
 
-* Première ligne : deux entiers `W H` (largeur, hauteur) ;
-* Ensuite : `H` lignes contenant chacune `W` entiers séparés par des espaces.
+* First line: two integers `W H` (width, height);
+* Next: `H` lines, each containing `W` integers separated by spaces.
 
-Par convention :
+By convention:
 
-* `0` : cellule morte ;
-* `1` : cellule vivante ;
-* `2` : cellule obstacle.
+* `0`: dead cell;
+* `1`: live cell;
+* `2`: obstacle cell.
 
-### Exemple simple
+### Simple Example
 
 ```
 5 10
@@ -359,27 +359,27 @@ Par convention :
 0 0 0 0 0 0 0 0 0 0
 ```
 
-### Exemples fournis
+### Provided Examples
 
-* `glider.txt` : configuration de planeur ;
-* `gun.txt` : configuration de type glider gun.
+* `glider.txt`: glider configuration;
+* `gun.txt`: glider gun configuration.
 
-Ces fichiers suivent le format ci-dessus et peuvent être passés directement au programme en argument.
-
----
-
-## Tests unitaires
-
-Les tests unitaires sont définis dans le module `Tests` et exécutés automatiquement au démarrage du programme :
-
-* Ils vérifient le bon fonctionnement des règles de transition du Jeu de la vie sur des cas simples.
-* Un score de type `Tests : X / 4` est affiché dans la console.
-* En cas d’échec d’un test, le score reflète le nombre de règles correctement vérifiées.
-* Les tests constituent une première base et peuvent être complétés par d’autres scénarios (motifs plus complexes, obstacles, etc.).
+These files follow the format above and can be passed directly to the program as arguments.
 
 ---
 
-## Auteurs
+## Unit Tests
+
+Unit tests are defined in the `Tests` module and executed automatically when the program starts:
+
+* They verify the correct functioning of the Game of Life transition rules on simple cases.
+* A score of type `Tests : X / 4` is displayed in the console.
+* In case of a test failure, the score reflects the number of rules correctly verified.
+* The tests constitute a first basis and can be supplemented with other scenarios (more complex patterns, obstacles, etc.).
+
+---
+
+## Authors
 
 * Turker CALISKAN
 * Benjamin MULLER
