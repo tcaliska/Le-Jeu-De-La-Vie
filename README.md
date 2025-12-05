@@ -250,181 +250,163 @@ sudo apt-get install libsfml-dev
 
 ## Récupération du projet
 
-Cloner ou copier le dépôt contenant :
+Cloner ou copier le dépôt contenant les fichiers `*.cpp`, `*.hpp`, le `Makefile.txt`, ainsi que les fichiers d’exemple (`glider.txt`, `gun.txt`, etc.).
 
-les fichiers sources *.cpp et *.hpp ;
+### Compilation et exécution
 
-le fichier Makefile.txt ;
-
-les fichiers d’exemple (par ex. glider.txt, gun.txt, etc.).
-
-Assurez-vous que tous ces fichiers se trouvent à la racine du projet.
-
-Compilation et exécution
-
-Le projet est fourni avec un Makefile (Makefile.txt).
-
-Compilation
+#### Compilation
 
 Depuis la racine du projet :
 
+```bash
 make
-
+```
 
 Cela génère un exécutable nommé :
 
+```bash
 ./main
-
+```
 
 Pour une version de debug (optimisations désactivées) :
 
+```bash
 make main-debug
-
+```
 
 Pour nettoyer les exécutables :
 
+```bash
 make clean
+```
 
-Lancement de la simulation
+#### Lancement de la simulation
 
 La signature générale du programme est :
 
+```bash
 ./main <renderer: cli|sfml> [fichier_grille] [maxIterations] [deltaMs]
+```
 
-Paramètres
+* `<renderer>` :
+    * `cli` : mode console ;
+    * `sfml` : mode graphique SFML.
+* `[fichier_grille]` (optionnel) :
+    * chemin vers un fichier texte décrivant l’état initial de la grille ;
+    * si omis, la grille est initialisée aléatoirement.
+* `[maxIterations]` (optionnel) :
+    * nombre maximal d’itérations ;
+    * valeur négative ou absence de paramètre → nombre illimité (jusqu’à état stable).
+* `[deltaMs]` (optionnel) :
+    * délai en millisecondes entre deux itérations (par défaut : 100 ms).
 
-<renderer> (obligatoire) :
-
-cli : mode console ;
-
-sfml : mode graphique SFML.
-
-[fichier_grille] (optionnel) :
-
-chemin vers un fichier texte décrivant l’état initial de la grille ;
-
-si omis, la grille est initialisée aléatoirement.
-
-[maxIterations] (optionnel) :
-
-nombre maximal d’itérations ;
-
-valeur négative ou absence de paramètre → nombre illimité (jusqu’à état stable).
-
-[deltaMs] (optionnel) :
-
-délai en millisecondes entre deux itérations ;
-
-valeur par défaut : 100 ms.
-
-Exemples
+#### Exemples
 
 Lancer en mode console avec une grille aléatoire :
 
+```bash
 ./main cli
-
+```
 
 Lancer en mode console avec un motif préconfiguré (ex. planeur) pendant 200 itérations, 100 ms entre chaque :
 
+```bash
 ./main cli glider.txt 200 100
-
+```
 
 Lancer en mode graphique avec un glider gun :
 
+```bash
 ./main sfml gun.txt
-
+```
 
 Le Makefile propose également une cible de lancement rapide (exemple) :
 
+```bash
 make run
-
+```
 
 qui exécute typiquement :
 
+```bash
 ./main sfml gun.txt
+```
 
-Format des fichiers d’entrée
+## Format des fichiers d’entrée
 
 Les fichiers de configuration de grille sont des fichiers texte structurés comme suit :
 
-Première ligne : deux entiers W H (largeur, hauteur) ;
-
-Ensuite : H lignes contenant chacune W entiers séparés par des espaces.
+* Première ligne : deux entiers `W H` (largeur, hauteur) ;
+* Ensuite : `H` lignes contenant chacune `W` entiers séparés par des espaces.
 
 Par convention :
 
-0 : cellule morte ;
+* `0` : cellule morte ;
+* `1` : cellule vivante ;
+* `2` : cellule obstacle.
 
-1 : cellule vivante ;
+### Exemple simple
 
-2 : cellule obstacle.
-
-Exemple simple
+```
 5 10
 0 0 1 0 0 0 0 0 0 0
 0 0 0 1 0 0 0 0 0 0
 0 1 1 1 0 0 0 0 0 0
 0 0 0 0 0 0 0 0 0 0
 0 0 0 0 0 0 0 0 0 0
+```
 
-Exemples fournis
+### Exemples fournis
 
-glider.txt : configuration de planeur (glider) ;
-
-gun.txt : configuration de type glider gun.
+* `glider.txt` : configuration de planeur ;
+* `gun.txt` : configuration de type glider gun.
 
 Ces fichiers suivent le format ci-dessus et peuvent être passés directement au programme en argument.
 
-Tests unitaires
+## Tests unitaires
 
-Les tests unitaires sont définis dans le module dédié aux tests et exécutés automatiquement au démarrage du programme :
+Les tests unitaires sont définis dans le module `Tests` et exécutés automatiquement au démarrage du programme :
 
-Ils vérifient le bon fonctionnement des règles de transition du Jeu de la vie sur des cas simples.
+* Ils vérifient le bon fonctionnement des règles de transition du Jeu de la vie sur des cas simples.
+* Un score de type `Tests : X / 4` est affiché dans la console.
+* En cas d’échec d’un test, le score reflète le nombre de règles correctement vérifiées.
+* Les tests constituent une première base et peuvent être complétés par d’autres scénarios (motifs plus complexes, obstacles, etc.).
 
-Un score de type Tests : X / 4 est affiché dans la console.
-
-En cas d’échec d’un test, le score reflète le nombre de règles correctement vérifiées.
-
-Les tests constituent une première base et peuvent être complétés par d’autres scénarios (motifs plus complexes, obstacles, etc.).
-
-Limitations et pistes d’amélioration
+## Limitations et pistes d’amélioration
 
 Quelques pistes d’extension possibles :
 
-Export des états
+### Export des états
 
-Écrire automatiquement les états successifs de la grille dans des fichiers (par exemple dans un dossier <nom_fichier_entree>_out) pour analyse a posteriori.
+* écrire automatiquement les états successifs de la grille dans des fichiers (par exemple un dossier `<nom_fichier_entree>_out`), pour analyse a posteriori ;
 
-Contrôles interactifs
+### Contrôles interactifs
 
-Permettre la pause/reprise de la simulation depuis la fenêtre SFML ;
+* permettre la pause/reprise de la simulation depuis la fenêtre SFML ;
+* ajouter des raccourcis clavier pour modifier la vitesse (`deltaMs`) à la volée ;
 
-Ajouter des raccourcis clavier pour modifier la vitesse (deltaMs) à la volée.
+### Édition de la grille
 
-Édition de la grille
+* ajout de cellules vivantes/obstacles au clic en mode graphique ;
 
-Ajout de cellules vivantes / obstacles au clic en mode graphique.
+### Motifs pré-programmés
 
-Motifs pré-programmés
+* placement direct de constructions (gliders, oscillateurs…) pendant l’exécution, via le clavier ;
 
-Placement direct de constructions (gliders, oscillateurs…) pendant l’exécution via le clavier.
+### Parallélisation
 
-Parallélisation
+* paralléliser le calcul de la nouvelle génération (par exemple par lignes ou blocs) ;
 
-Paralléliser le calcul de la nouvelle génération (par exemple par lignes ou par blocs).
+### Amélioration de la robustesse
 
-Amélioration de la robustesse
-
-Gestion plus avancée des erreurs de fichier (fichier mal formé, dimensions incohérentes, etc.) ;
-
-Validation stricte des paramètres de la ligne de commande.
+* gestion plus avancée des erreurs de fichier (fichier mal formé, dimensions incohérentes, etc.) ;
+* validation stricte des paramètres de la ligne de commande.
 
 Ces extensions permettraient de se rapprocher encore davantage des spécifications complètes du sujet et d’illustrer d’autres aspects de l’ingénierie logicielle (performances, ergonomie, robustesse).
 
-Auteurs
+## Auteurs
 
-Prénom NOM — Étudiant 1
-
-Prénom NOM — Étudiant 2
+* Prénom NOM — Étudiant 1
+* Prénom NOM — Étudiant 2
 
 (À compléter en fonction du binôme réel.)
